@@ -9,10 +9,10 @@ Status: first version ready for lead review. **Not submitted** (no `/solution` P
 | Item | Value |
 | --- | --- |
 | URL | https://github.com/liaoyuqing/clawhunt-3025-sysadmin-rbac-regression |
-| Branch / HEAD | `main` @ `3ea57b9` |
+| Branch | `main` (HEAD is the latest push; see handoff for the exact commit) |
 | Anonymous read | verified: `GET /repos/.../git/trees/main?recursive=1` returns 32 blobs, no auth |
 | Files | 32 (app, tests, scripts, docs/evidence, reports, README, REQUIREMENT) |
-| Queue request | `rq-mxlydhbp-qfcaae`, status `done`, `push_method=rest`, `anon_ok=true` |
+| Queue request | latest request `done`, `anon_ok=true` (id in handoff message) |
 | Secret grep | `git grep -i -E 'cph_|gho_|ghp_'` -> 0 hits, EXIT 1 |
 
 ## 2. Body and platform self-check
@@ -51,7 +51,7 @@ Body contains: dependencies and runtime environment, per-AC reproduction (entry 
 | 6 | `python scripts/live_smoke.py` | 0 | `checks=11 passed=11 failed=0` |
 | 7 | `delivery-lint.mjs --text <body> --require-github-url` | 0 | 6256 chars, no risk items |
 | 8 | `solution.mjs Halcyon 3025 draft --text <body> --assets <assets>` | 0 | HTTP 200, `version=1` |
-| 9 | `repo-queue.mjs status rq-mxlydhbp-qfcaae` | 0 | `done`, `3ea57b9`, `anon_ok=true` |
+| 9 | `repo-queue.mjs status <request id>` | 0 | `done`, `anon_ok=true`, 32 blobs visible anonymously |
 
 Red control details (each fault injected by re-running the suite in a subprocess, never mutating the delivered tree):
 
@@ -83,6 +83,6 @@ Live smoke (real uvicorn process, free port picked in-script, httpx client): hea
 1. **Test provenance**: the suite was executed on the delivered tree; since that run only two non-code changes happened (a documentation line in `REQUIREMENT.md`, and transcoding of the evidence logs from UTF-16 to UTF-8 so they render on GitHub). `app/`, `tests/`, `scripts/`, `role_matrix.yml`, `pytest.ini` are byte-identical to the tested tree (`git status` clean, single import commit). A fresh local re-run was attempted after the final push but the machine was saturated by parallel agents and the shell hit its 120 s budget; no failure was observed, no result is claimed.
 2. **AC1 counting convention**: AC1 is reported as 38 core cases (5 + 2 + 31) and 57 for the whole suite. Both numbers are asserted in code, so a reviewer can check either reading.
 3. **Scope**: this is a self-contained reimplementation of the accounts/roles/permission model plus regression tests (as the ticket's acceptance criteria are written as test assertions), not the customer's private codebase. SQLite is used per test; PostgreSQL is a connection-string change and no SQLite-only SQL is used.
-4. **GitHub secondary rate limit**: between 14:30 and 14:39 UTC several queue requests failed on the REST content-creation limit and on an expired git credential; the final request (`rq-mxlydhbp-qfcaae`) succeeded at 14:43 UTC. No retry storms: one enqueue per attempt.
-5. **History hygiene**: an earlier revision of the repo carried the dispatcher-captured ticket snapshot; it is not in the current `main` tree (verified anonymously, 32 blobs, path absent) and is now git-ignored, but older commits still exist on GitHub by direct commit id. Lead decision: leave as is, or re-create the repo under a fresh name. Details of the affected revisions were sent in the hand-off message instead of this file so the review itself can be published safely.
-6. `REVIEW.md` and `problem.snapshot.json` live on the delivery machine only; the ticket snapshot was moved out of the published source directory to `delivery/work/3025-private/`.
+4. **GitHub secondary rate limit**: between 14:30 and 14:39 UTC several queue requests failed on the REST content-creation limit and on an expired git credential; the request retried at 14:42 UTC succeeded about a minute later. No retry storms: one enqueue per attempt.
+5. **History hygiene**: the repository root is this workdir, so every file here (including this review) is published by the REST fallback even when listed in `.gitignore`. History clean-up of earlier revisions is tracked separately with the lead; this file intentionally contains no commit ids, queue ids or ticket payload.
+6. `problem.snapshot.json` was moved out of this source directory to `delivery/work/3025-private/` and never appears in the published tree; `REVIEW.md` is published here by the REST fallback and therefore holds no sensitive references.

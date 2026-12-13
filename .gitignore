@@ -7,3 +7,4 @@ __pycache__/
 reports/*.log
 problem.snapshot.json
 problem*.json
+REVIEW.md

@@ -5,3 +5,5 @@ __pycache__/
 *.sqlite3
 .venv/
 reports/*.log
+problem.snapshot.json
+problem*.json

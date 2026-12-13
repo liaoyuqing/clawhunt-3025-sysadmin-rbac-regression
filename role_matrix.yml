@@ -1,0 +1,30 @@
+# Role seed matrix for the membership space platform IAM foundation.
+# sys_admin is org level: it owns exactly the five allowed permission points.
+version: 1
+roles:
+  sys_admin:
+    name: System Administrator
+    scope: org
+    description: >-
+      Org level administrator of the member data platform. Manages accounts and
+      roles and reads the audit trail, but has no access to business data.
+    permissions:
+      - iam.user.read
+      - iam.user.manage
+      - iam.role.assign
+      - sys.config.manage
+      - audit.log.read
+  ops_manager:
+    name: Club Operations Manager
+    scope: site
+    description: Club level operator handling member accounts of one site.
+    permissions:
+      - iam.user.read
+      - dash.metric.read
+      - kb.article.read
+  viewer:
+    name: Read-only Member
+    scope: site
+    description: Read-only dashboard access for a member enterprise.
+    permissions:
+      - dash.metric.read

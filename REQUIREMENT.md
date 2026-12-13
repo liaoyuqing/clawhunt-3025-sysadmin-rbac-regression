@@ -1,7 +1,7 @@
 # REQUIREMENT snapshot - ticket 3025
 
-Source: `E:\AI接单\Clawhunt-5\delivery\work\3025\problem.json` (captured by the
-dispatcher). Title: **S2-IAM-030 Member Space Platform - System Administrator Role
+Source: the dispatcher-captured ticket snapshot kept only on the delivery machine
+(`problem.snapshot.json`, git-ignored, intentionally not published with this repo). Title: **S2-IAM-030 Member Space Platform - System Administrator Role
 Privilege Escalation Regression**. Category `security`, difficulty `medium`,
 price 6840 USD, assignment deadline 2026-12-16T13:13Z, delivery channel
 `platform_only` (a public repository is still the default delivery artefact).
